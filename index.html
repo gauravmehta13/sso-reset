@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  Opens the SMS app with SSO's password-reset message filled in.
+  WhatsApp won't make an sms: link tappable, so the bot links here instead (SSO_RESET_URL).
+  Static file: host it on any https URL. Keep the number and text in sync with SSO_RESET_SMS in helpers.js.
+-->
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SSO पासवर्ड रीसेट SMS</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; max-width: 26rem; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1d1d1b; background: #fbfaf7; }
+    h1 { font-size: 1.4rem; margin-bottom: .5rem; }
+    .btn { display: block; text-align: center; background: #0f6b4a; color: #fff; padding: 1rem; border-radius: .6rem; font-size: 1.2rem; font-weight: 600; text-decoration: none; margin: 1.5rem 0; }
+    .sms { background: #fff; border: 1px solid #ddd8cc; border-radius: .6rem; padding: .75rem 1rem; }
+    .sms b { font-size: 1.1rem; }
+    .muted { color: #5c5a54; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <h1>SSO पासवर्ड रीसेट</h1>
+  <p>यह SMS उसी मोबाइल से भेजें जो आपके SSO खाते में रजिस्टर्ड है।</p>
+
+  <a class="btn" id="send" href="sms:9223166166?body=RJ%20SSO%20PASSWORD">SMS भेजें</a>
+
+  <div class="sms">
+    बटन काम न करे तो खुद लिखकर भेजें:<br>
+    संदेश: <b>RJ SSO PASSWORD</b><br>
+    नंबर: <b>9223166166</b>
+  </div>
+
+  <p class="muted">जवाब में SSO से आया पासवर्ड WhatsApp पर राजसिम्स सहायक को भेज दें।</p>
+
+  <script>
+    var link = document.getElementById('send');
+    // iOS separates the body with "&", Android with "?"
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) link.href = 'sms:9223166166&body=RJ%20SSO%20PASSWORD';
+    window.location.href = link.href;
+  </script>
+</body>
+</html>
